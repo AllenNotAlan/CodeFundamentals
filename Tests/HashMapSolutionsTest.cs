@@ -98,5 +98,33 @@ namespace CodeFundamentals.Tests
 
             Assert.Equal(expected, result);
         }
+
+        [Fact]
+        public void ReturnIndexOfFirstUniqueChar_ReturnSuccess()
+        {
+            //arrange
+            string word = "property";
+            int expected = 2;
+            
+            //act
+            var result = HashMapSolutions.ReturnIndexOfFirstUniqueChar(word);
+            
+            //assert
+            Assert.Equal(expected, result);
+        }
+        
+        [Fact]
+        public void ReturnIndexOfFirstUniqueChar_ReturnSuccess_2()
+        {
+            //arrange
+            string word = "pippy";
+            int expected = 1;
+            
+            //act
+            var result = HashMapSolutions.ReturnIndexOfFirstUniqueChar(word);
+            
+            //assert
+            Assert.Equal(expected, result);
+        }
     }
 }

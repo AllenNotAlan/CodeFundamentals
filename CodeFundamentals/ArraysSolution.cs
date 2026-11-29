@@ -169,6 +169,45 @@ public class ArraysSolution
         return solution;
     }
 
+    public static int ReturnReverseInt(int x)
+    {
+        bool lessThanZero = false;
+        if (x < 0)
+        {
+            x = x * -1;
+            lessThanZero = true;
+        }
+        
+        var numString = x.ToString();
+        char[] numArr = numString.ToCharArray();
+
+        int left = 0;
+        int right = numArr.Length - 1;
+        while(left < right)
+        {
+            var endVal = numArr[right];
+
+            numArr[right] = numArr[left];
+            numArr[left] = endVal;
+            
+            left++;
+            right--;
+        }
+
+        // int r int.Parse(numArr);
+        int result;
+        if (int.TryParse(numArr, out int num))
+        {
+            result = lessThanZero ? num * -1 : num;
+        }
+        else
+        {
+            result = 0;
+        }
+
+        return result;
+    }
+
     private static void ArrayPrinter(int[] array)
     {
         for (int i = 0; i < array.Length; i++)

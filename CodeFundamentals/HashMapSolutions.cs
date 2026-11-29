@@ -66,6 +66,34 @@ public class HashMapSolutions
     }
 
 
+    public static IList<IList<string>> GroupAnag(string[] strs)
+    {
+        var groups = new Dictionary<string, List<string>>();
+
+        foreach (string word in strs)
+        {
+            //convert word to character array
+            char[] chars = word.ToCharArray();
+            
+            //sort array in order
+            //create a string key using this char array
+            //this creates a key for each word/anagram
+            Array.Sort(chars);
+            string key = new string(chars);
+
+            //if the key is not yet in the dict, then add it and create a new List entry for it
+            if (!groups.ContainsKey(key))
+            {
+                groups[key] = new List<string>();
+            }
+            
+            //if key already present, then add the word as a value
+            groups[key].Add(word);
+        }
+
+        return new List<IList<string>>(groups.Values);
+    }
+
     /// <summary>
     /// Given a list of words, group together the words that are anagrams of each other.
     /// For example words = ["eat", "tea", "tan", "nat"] -> [["eat","tea"], ["tan, "nat"]]
@@ -80,7 +108,7 @@ public class HashMapSolutions
         {
             char[] chars = word.ToCharArray();
 
-            //You sort it so that it char array is in an identical order to the already stored array.
+            //You sort it so that the char array is in an identical order to the already stored array.
             //This means if the array is already in the dictionary, then it will be found.
             Array.Sort(chars);
 
@@ -139,6 +167,33 @@ public class HashMapSolutions
         }
 
         return false;
+    }
 
+    public static int ReturnIndexOfFirstUniqueChar(string word)
+    {
+        //first pass is to find the frequency of each
+        var freq = new Dictionary<char,int>();
+
+        foreach(char c in word)
+        {
+            if(!freq.ContainsKey(c))
+            {
+                freq[c] = 1;
+            }
+            else
+            {
+                freq[c]++;
+            }
+        }
+
+        for (int i = 0; i < word.Length - 1; i++)
+        {
+            if (freq[word[i]] == 1)
+            {
+                return i;
+            }
+        }
+
+        return -1;
     }
 }
