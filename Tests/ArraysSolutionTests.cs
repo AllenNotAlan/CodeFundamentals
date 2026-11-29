@@ -132,4 +132,15 @@ public class ArraysSolutionTests
         //assert
         Assert.Equal(expectedArray, solution);
     }
+
+    [Fact]
+    public void ReverseInt_ReturnSuccess()
+    {
+        int input = -123;
+        int expected = -321;
+
+        var result = ArraysSolution.ReturnReverseInt(input);
+
+        Assert.Equal(expected, result);
+    }
 }
